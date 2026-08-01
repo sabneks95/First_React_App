@@ -1,0 +1,18 @@
+{
+    "title": "Apple Iphone 16",
+    "price": 590001,
+    "image": "iphone.jpg",
+    "rating": {
+        "ratings": 195768,
+        "reviews": 8176,
+        "rate": 4.7
+    },
+    "features": [
+        "12 GB RAM | 256 GB ROM",
+        "Qualcomm Snapdragon 8 Elite Gen 5 | Octa Core Processor | 4.74 GHz Clock Speed",
+        "200MP + 50MP + 10MP Rear Camera",
+        "10MP Front Camera",
+        "8 inch Dynamic AMOLED 2X Display",
+        "5000 mAh Battery"
+    ]
+}

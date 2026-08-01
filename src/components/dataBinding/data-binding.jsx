@@ -1,16 +1,40 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
+import moment from "moment"
 
 export function DataBinding() {
 
     const [user, setUser] = useState('John');
-    const [price, serPrice] = useState(562000.30);
-    const [windspeed, setwindspeed] = useState(130);
-    const [likes, setlikes] = useState(284455656);
-    const [styleClass, setStyleClass] = useState('bg-danger');
-    const [stock, setStock] = useState(true);
+    const [price] = useState(562000.30);
+    const [windspeed] = useState(130);
+    const [likes] = useState(284455656);
+    const [styleClass] = useState('bg-danger');
+    const [stock] = useState(true);
     const [items] = useState(['All', 'Electronics', 'Electrical', 'Wood', 'Fashion'])
 
+    // Date type
+    const [today] = useState(new Date());
+
+    // regex expression
+    const [regEx] = useState(/^\+91\d{10}$/);
+    const [mobile] = useState('+919295926356')
+
+    const [product, setProduct] = useState({ title: '', price: 0, image: '', rating: { ratings: 0, reviews: 0, rate: 0 }, features: [] })
+
+    function LoadData() {
+        let http = new XMLHttpRequest();
+        http.open('GET', "product.json", true);
+        http.send();
+
+        http.onreadystatechange = function () {
+            if (http.readyState === 4) {
+                // console.log(JSON.parse(http.responseText));
+                setProduct(JSON.parse(http.responseText));
+            }
+        }
+    }
+
     useEffect(() => {
+        LoadData();
         setTimeout(() => {
             setUser("David");
         }, 1000)
@@ -18,9 +42,30 @@ export function DataBinding() {
 
 
     return (
-        <div>
+        <div className="container-fluid">
             <h3>Data Binding Component Loaded</h3>
             <p>hello, <b>{user}</b> </p>
+
+            {/* product json data load */}
+            <div className="row bg-light" >
+                <div className="col-3">
+                    <img src={product.image} alt={product.title} />
+                </div>
+                <div className="col-7">
+                    <div className="fw-bold fs-5">{product.title} </div>
+                    <div>
+                        <span className="badge bg-success rounded ">{product.rating.rate}<span className="bi bi-star-fill"></span></span>
+                        <span className="fw-bold text-secondary mx-2">{product.rating.ratings} ratings & {product.rating.reviews} reviews</span>
+                    </div>
+                    <div>
+                        {product.features.map((feature) => <li key={feature}>{feature}</li>)}
+                    </div>
+                </div>
+                <div className="col-2">
+                    <div className="fw-bold fs-5">{product.price.toLocaleString('en-in', { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 0 })} </div>
+                </div>
+            </div>
+
             <br />
             <p>{price.toLocaleString('en-in', { style: 'currency', currency: 'INR' })}</p>
             <p>Wind Speed is {windspeed.toLocaleString('en-in', { style: 'unit', unit: 'kilometer-per-hour' })}</p>
@@ -40,6 +85,18 @@ export function DataBinding() {
                     {items.map(item => <li key={item} className="list-group-item list-group-item-danger"><input type="checkbox" /><span>{item}</span></li>)}
                 </ul>
             </div>
+
+            {/* Date Types Example */}
+            <div className="container-fluid">
+                <p>{moment(today).format('DD dddd MMM, yyyy')}</p>
+            </div>
+
+            {/* regex expression */}
+            <div>
+                <p>{(mobile.match(regEx) ? mobile : 'Invalid Mobile')}</p>
+            </div>
+
+
         </div>
     )
 }
