@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import moment from "moment"
+import moment from "moment";
+import axiox from "axios";
 
 export function DataBinding() {
+
+    const [url] = useState("product.json") 
 
     const [user, setUser] = useState('John');
     const [price] = useState(562000.30);
@@ -18,24 +21,45 @@ export function DataBinding() {
     const [regEx] = useState(/^\+91\d{10}$/);
     const [mobile] = useState('+919295926356')
 
-    const [product, setProduct] = useState({ title: '', price: 0, image: '', rating: { ratings: 0, reviews: 0, rate: 0 }, features: [] })
+    const produuctModel = { title: '', price: 0, image: '', rating: { ratings: 0, reviews: 0, rate: 0 }, features: [] };
+    const [product, setProduct] = useState(produuctModel)
+
+    // API calls with AJAX XMLHttpRequest
+    // function LoadData() {
+    //     let http = new XMLHttpRequest();
+    //     http.open('GET', "product.json", true);
+    //     http.send();
+
+    //     http.onreadystatechange = function () {
+    //         if (http.readyState === 4) {
+    //             // console.log(JSON.parse(http.responseText));
+    //             setProduct(JSON.parse(http.responseText));
+    //         }
+    //     }
+    // }
+
+
+    // Using JavaScript fetch method
+
+    // function LoadData() {
+    //     fetch("product.json")
+    //         .then(res => res.json())
+    //         .then(productData => { setProduct(productData) })
+    //         .catch(err => { throw err })
+
+    // }
 
     function LoadData() {
-        let http = new XMLHttpRequest();
-        http.open('GET', "product.json", true);
-        http.send();
-
-        http.onreadystatechange = function () {
-            if (http.readyState === 4) {
-                // console.log(JSON.parse(http.responseText));
-                setProduct(JSON.parse(http.responseText));
-            }
-        }
+        axiox.get(url)
+        .then(res => {
+            setProduct(res.data)
+        })
+        .catch(err => { throw err })
     }
 
     useEffect(() => {
-        LoadData();
         setTimeout(() => {
+            LoadData();
             setUser("David");
         }, 1000)
     }, [])
@@ -44,7 +68,7 @@ export function DataBinding() {
     return (
         <div className="container-fluid">
             <h3>Data Binding Component Loaded</h3>
-            <p>hello, <b>{user}</b> </p>
+            <p>Hello, <b>{user}</b> </p>
 
             {/* product json data load */}
             <div className="row bg-light" >
