@@ -4,7 +4,7 @@ import axiox from "axios";
 
 export function DataBinding() {
 
-    const [url] = useState("product.json") 
+    const [url] = useState("product.json")
 
     const [user, setUser] = useState('John');
     const [price] = useState(562000.30);
@@ -51,10 +51,10 @@ export function DataBinding() {
 
     function LoadData() {
         axiox.get(url)
-        .then(res => {
-            setProduct(res.data)
-        })
-        .catch(err => { throw err })
+            .then(res => {
+                setProduct(res.data)
+            })
+            .catch(err => { throw err })
     }
 
     useEffect(() => {
