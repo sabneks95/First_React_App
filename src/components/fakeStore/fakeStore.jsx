@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 export function FakeStore() {
 
 
-    const [products, setProducts] = useState([{ id: 0, title: '', price: 0, image: '', category: '', description: '', rating: [{ rate: 0, count: 0 }] }])
+    const [products, setProducts] = useState([{ id: 0, title: '', price: 0, image: null, category: '', description: '', rating: [{ rate: 0, count: 0 }] }])
     const [categories, setCategories] = useState([])
 
     function LoadProducts() {

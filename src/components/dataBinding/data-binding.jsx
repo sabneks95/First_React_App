@@ -21,7 +21,8 @@ export function DataBinding() {
     const [regEx] = useState(/^\+91\d{10}$/);
     const [mobile] = useState('+919295926356')
 
-    const produuctModel = { title: '', price: 0, image: '', rating: { ratings: 0, reviews: 0, rate: 0 }, features: [] };
+    // API data model and Use
+    const produuctModel = { title: '', price: 0, image: null, rating: { ratings: 0, reviews: 0, rate: 0 }, features: [] };
     const [product, setProduct] = useState(produuctModel)
 
     // API calls with AJAX XMLHttpRequest
@@ -46,9 +47,9 @@ export function DataBinding() {
     //         .then(res => res.json())
     //         .then(productData => { setProduct(productData) })
     //         .catch(err => { throw err })
-
     // }
 
+    // using AXIOS Library API call
     function LoadData() {
         axiox.get(url)
             .then(res => {
@@ -81,8 +82,10 @@ export function DataBinding() {
                         <span className="badge bg-success rounded ">{product.rating.rate}<span className="bi bi-star-fill"></span></span>
                         <span className="fw-bold text-secondary mx-2">{product.rating.ratings} ratings & {product.rating.reviews} reviews</span>
                     </div>
-                    <div>
-                        {product.features.map((feature) => <li key={feature}>{feature}</li>)}
+                    <div >
+                        <ul className="list-unstyled mt-3">
+                            {product.features.map((feature) => <li className="bi bi-dot my-1" key={feature}>{feature}</li>)}
+                        </ul>
                     </div>
                 </div>
                 <div className="col-2">
@@ -96,10 +99,12 @@ export function DataBinding() {
             <p>
                 <span className="bi bi-hand-thumbs-up">{likes.toLocaleString('en-in', { notation: 'compact' })} </span>Likes
             </p>
+
             {/* JS Binding technique ${} */}
             <p className={`text-center text-wrapping text-white ${styleClass}`}>Dynamic Style added on this text</p>
             {/* Use of if and else */}
             <p>Stock: {(stock === true) ? 'Avalilable' : 'Not Available'}</p>
+
             {/* Binding Array ELement in UI */}
             <div>
                 <select name="" id="">
@@ -119,8 +124,6 @@ export function DataBinding() {
             <div>
                 <p>{(mobile.match(regEx) ? mobile : 'Invalid Mobile')}</p>
             </div>
-
-
         </div>
     )
 }
