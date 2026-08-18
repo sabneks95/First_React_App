@@ -10,12 +10,16 @@ import '../node_modules/bootstrap/dist/js/bootstrap.bundle.js'
 // import { WeatherApp } from './components/Weather APP/weather.jsx'
 // import { FakeStore } from './components/fakeStore/fakeStore.jsx'
 // import { EventDemo } from './components/event-demo/eventDemo.jsx'
-import { MouseDemo } from './components/mouse-demo/mouseDemo.jsx'
+// import { MouseDemo } from './components/mouse-demo/mouseDemo.jsx'
+import { KeyDemo } from './components/key-demo/key-demo.jsx'
+import { MouseDown } from './components/mouse-down/mouse-down.jsx'
 
 createRoot(document.getElementById('root')).render(
-    <MouseDemo />
+    <MouseDown />
 )
-{/* <EventDemo /> */}
+{/* <KeyDemo /> */ }
+{/* <MouseDemo /> */ }
+{/* <EventDemo /> */ }
 {/* <FakeStore /> */ }
 {/* <WeatherApp /> */ }
 {/* <DataBinding /> */ }
