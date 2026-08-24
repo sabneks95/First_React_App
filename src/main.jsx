@@ -11,12 +11,18 @@ import '../node_modules/bootstrap/dist/js/bootstrap.bundle.js'
 // import { FakeStore } from './components/fakeStore/fakeStore.jsx'
 // import { EventDemo } from './components/event-demo/eventDemo.jsx'
 // import { MouseDemo } from './components/mouse-demo/mouseDemo.jsx'
-import { KeyDemo } from './components/key-demo/key-demo.jsx'
-import { MouseDown } from './components/mouse-down/mouse-down.jsx'
+// import { KeyDemo } from './components/key-demo/key-demo.jsx'
+// import { MouseDown } from './components/mouse-down/mouse-down.jsx'
+// import { DebounceDemo } from './components/debounce-demo/debounce-demo.jsx'
+import { ThrottleDemo } from './components/Throttle/throttle-demo.jsx'
+import { SlideShow } from './components/slide-show/slideShow.jsx'
 
 createRoot(document.getElementById('root')).render(
-    <MouseDown />
+    <SlideShow />
 )
+{/* <ThrottleDemo /> */ }
+{/* <DebounceDemo /> */ }
+{/* <MouseDown /> */ }
 {/* <KeyDemo /> */ }
 {/* <MouseDemo /> */ }
 {/* <EventDemo /> */ }
